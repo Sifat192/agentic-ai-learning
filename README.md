@@ -1,55 +1,50 @@
 # Agentic AI Learning
 
-Coursework and hands-on exercises from **Agentic AI**, taught by **Andrew Ng** on **DeepLearning.AI**.
+Coursework and graded assignments from **Agentic AI** by **DeepLearning.AI**, instructed by **Andrew Ng**.
 
-This repository preserves a completed graded lab as evidence of practical work with LLM-powered agent workflows.
+This repository documents hands-on work across three graded labs, progressing from reflective LLM workflows to tool-using research agents and coordinated multi-agent workflows.
 
-## Graded Lab: Agentic Workflows
+## Graded assignments
 
-Notebook: [`C1M5_Assignment.ipynb`](./C1M5_Assignment.ipynb)
-
-The assignment builds an agentic workflow that plans a research task, gathers information using external tools, drafts content, and improves the result through editorial feedback.
-
-### Implemented agents
-
-- **Planner Agent** — generates a structured sequence of research steps.
-- **Research Agent** — uses tool calling to gather information from research and reference sources, including arXiv, Tavily, and Wikipedia.
-- **Writer Agent** — generates academic or technical content from a task and supplied context.
-- **Editor Agent** — critiques, reflects on, and revises generated content.
-
-### Workflow orchestration
-
-The notebook also demonstrates an **Executor Agent** that selects which specialized agent should handle each planned step, passes context from earlier steps, and collects the results in a shared history.
-
-The Executor Agent implementation is supplied by the course notebook; the graded work focuses on the four agents listed above.
+| Assignment | Focus | What the notebook demonstrates |
+|---|---|---|
+| [C1M2 — Reflection in a Research Agent](./C1M2_Assignment.ipynb) | Reflective writing workflow | Implements LLM-based draft generation, critique, and revision. |
+| [C1M3 — Tool Use and Reflective Agents](./C1M3_Assignment.ipynb) | Research agent with external tools | Implements OpenAI tool calling with arXiv and Tavily search, structured reflection and rewriting, and HTML report generation. |
+| [C1M5 — Agentic Workflows](./C1M5_Assignment.ipynb) | Multi-agent workflow | Implements specialized Planner, Research, Writer, and Editor agents, with workflow execution and context passing. |
 
 ## Concepts practiced
 
-- LLM API integration with AISuite
-- Prompt design and role-based agent behavior
+- Prompt design and LLM API integration
+- Drafting, critique, reflection, and iterative revision
 - Tool calling and external information retrieval
-- Planning and multi-step task execution
-- Specialized agents and agent routing
-- Passing context between workflow steps
-- Testing agent functions
+- Academic search with arXiv and web search with Tavily
+- Structured outputs and JSON parsing
+- Converting generated reports into HTML
+- Specialized agents, task planning, routing, and shared context
+- Testing individual agent and workflow functions
 
 ## Tools and libraries
 
-- Python
-- Jupyter Notebook
-- AISuite
-- arXiv, Tavily, and Wikipedia research tools
+- Python and Jupyter Notebook
+- AISuite and the OpenAI Python client
+- arXiv and Tavily research tools
 - Course-provided `research_tools` and `unittests` modules
 
-## Running the notebook
+## Validation
 
-The notebook was completed in the DeepLearning.AI course environment. Its `research_tools` and `unittests` imports are course-provided dependencies and are not included in this repository, so the notebook is **not a standalone, plug-and-play project**.
+The notebooks retain their executed outputs. The saved outputs show passing unit-test messages for the three reflective-writing functions in C1M2, and for the reflection/rewrite and HTML-conversion functions in C1M3. C1M3's tool-calling exercise also retains a generated research-report output. C1M5 retains its own exercise outputs and test results.
 
-To run the LLM-backed cells, configure the relevant provider credentials in your environment. Do not commit API keys, tokens, or other secrets.
+These are notebook-level results from the course environment, not a claim of independent production testing.
+
+## Running the notebooks
+
+These notebooks were completed in the DeepLearning.AI course environment. Some imports (including `research_tools` and `unittests`) are course-provided dependencies and are not included here. Therefore, the notebooks are **not standalone, plug-and-play projects**.
+
+LLM-backed cells require the relevant provider credentials and, where applicable, Tavily access. Configure credentials through environment variables or a local `.env` file. **Never commit API keys, tokens, or other secrets.**
 
 ## Scope and attribution
 
-This repository documents course-based learning and implementation work. It is not presented as an independently developed agent framework or production-ready application. Course-provided scaffolding and orchestration are identified where applicable.
+This repository is a record of course-based learning and graded implementation exercises. The notebooks follow course-provided instructions, scaffolding, and test utilities; they should not be presented as independently developed production systems.
 
-**Learning source:** DeepLearning.AI — Agentic AI  
+**Course:** DeepLearning.AI — Agentic AI  
 **Instructor:** Andrew Ng
